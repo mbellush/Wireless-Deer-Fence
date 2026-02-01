@@ -21,11 +21,6 @@
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:italic,wght@400;700&display=swap" rel="stylesheet">
 
-    <!-- Chosen Palette: Forest & Slate -->
-    <!-- Primary Green: #166534 (green-800) for Revenue/Success -->
-    <!-- Primary Blue: #1e3a8a (blue-900) for Costs/Structure -->
-    <!-- Background: #f8fafc (slate-50) -->
-
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -37,7 +32,7 @@
             font-family: 'Playfair Display', serif;
         }
 
-        /* Chart Container Styling per requirements */
+        /* Chart Container Styling */
         .chart-container {
             position: relative;
             width: 100%;
@@ -84,437 +79,254 @@
             box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
             transition: all 0.2s ease-in-out;
         }
+
+        /* Password Overlay Styling */
+        #password-overlay {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
     </style>
 </head>
 <body class="antialiased">
 
-    <!-- Navigation / Header -->
-    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="h-10 w-10 bg-green-800 rounded-lg flex items-center justify-center text-white font-bold text-xl">
-                    W
-                </div>
-                <div>
-                    <h1 class="text-xl font-bold text-gray-900 leading-tight">Wireless Deer Fence</h1>
-                    <p class="text-xs text-gray-500 uppercase tracking-wide">Jan 2026 Ad Performance</p>
-                </div>
+    <!-- THE GATEKEEPER (Password Protection) -->
+    <div id="password-overlay">
+        <div class="max-w-md w-full p-8 text-center">
+            <div class="h-16 w-16 bg-green-800 rounded-2xl flex items-center justify-center text-white font-bold text-3xl mx-auto mb-6 shadow-lg">
+                W
             </div>
-            <div class="hidden lg:flex space-x-6 text-sm font-medium text-gray-500 items-center">
-                <a href="#dashboard" class="hover:text-green-700 transition-colors">Dashboard</a>
-                <a href="#efficiency" class="hover:text-green-700 transition-colors">Financials</a>
-                <a href="#funnel" class="hover:text-green-700 transition-colors">Funnel</a>
-                <a href="#simulator" class="hover:text-green-700 transition-colors">Simulator</a>
-                
-                <button onclick="exportReport()" class="ml-4 bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center shadow-sm">
-                    <i class="fas fa-file-pdf mr-2"></i> Export PDF
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Protected Dashboard</h2>
+            <p class="text-gray-500 mb-6">Please enter the secret code to view the January 2026 performance data.</p>
+            
+            <input type="password" id="pass-input" placeholder="Secret Code" 
+                   class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-600 focus:border-transparent outline-none mb-4 text-center text-lg">
+            
+            <button onclick="checkPassword()" class="w-full bg-green-800 hover:bg-green-900 text-white font-bold py-3 rounded-xl transition-all shadow-md">
+                Unlock Data
+            </button>
+            
+            <p id="error-msg" class="text-red-500 text-sm mt-4 hidden">Oops! That's not the right code. Try again!</p>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTENT (Hidden by default) -->
+    <div id="app-wrapper" class="hidden">
+        <!-- Navigation / Header -->
+        <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="h-10 w-10 bg-green-800 rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                        W
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900 leading-tight">Wireless Deer Fence</h1>
+                        <p class="text-xs text-gray-500 uppercase tracking-wide">Jan 2026 Ad Performance</p>
+                    </div>
+                </div>
+                <div class="hidden lg:flex space-x-6 text-sm font-medium text-gray-500 items-center">
+                    <a href="#dashboard" class="hover:text-green-700 transition-colors">Dashboard</a>
+                    <a href="#efficiency" class="hover:text-green-700 transition-colors">Financials</a>
+                    <a href="#funnel" class="hover:text-green-700 transition-colors">Funnel</a>
+                    <a href="#simulator" class="hover:text-green-700 transition-colors">Simulator</a>
+                    
+                    <button onclick="exportReport()" class="ml-4 bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center shadow-sm">
+                        <i class="fas fa-file-pdf mr-2"></i> Export PDF
+                    </button>
+                </div>
+                <button onclick="exportReport()" class="lg:hidden bg-green-700 text-white p-2 rounded-lg text-sm">
+                    <i class="fas fa-file-pdf"></i>
                 </button>
             </div>
-            <!-- Mobile Export Button only -->
-            <button onclick="exportReport()" class="lg:hidden bg-green-700 text-white p-2 rounded-lg text-sm">
-                <i class="fas fa-file-pdf"></i>
-            </button>
-        </div>
-    </header>
+        </header>
 
-    <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 bg-slate-50">
+        <main id="main-content" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12 bg-slate-50">
 
-        <!-- Intro Section -->
-        <div class="text-center max-w-3xl mx-auto flex flex-col items-center">
-            
-            <!-- Brand Logo Header -->
-            <div class="mb-10 text-center uppercase">
-                <div class="text-4xl sm:text-5xl font-black text-gray-900 leading-[0.85] tracking-tighter">
-                    Wireless<br>Deer Fence
-                </div>
-                <div class="text-xl sm:text-2xl font-serif-logo text-green-700 mt-2 border-t-2 border-gray-100 pt-1 tracking-wide normal-case">
-                    Deer Training System
-                </div>
-            </div>
-
-            <h2 class="text-3xl font-bold text-gray-900 mb-4">January Performance Review</h2>
-            <p class="text-lg text-gray-600">
-                The campaign delivered exceptionally strong profitability in January. 
-                We achieved a <span class="font-bold text-green-700">4.56x ROAS</span>, validating the alignment between 
-                our product offering and the target audience captured via Google Ads.
-            </p>
-        </div>
-
-        <!-- ID: Dashboard -->
-        <section id="dashboard" class="scroll-mt-24">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <!-- Metric Card 1: Revenue -->
-                <div class="bg-white rounded-xl shadow p-6 border-l-4 border-green-600 card-hover">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-sm font-medium text-gray-500">Total Revenue</span>
-                        <i class="fas fa-sack-dollar text-green-100 bg-green-600 p-2 rounded-full text-xs"></i>
+            <!-- Intro Section -->
+            <div class="text-center max-w-3xl mx-auto flex flex-col items-center">
+                <div class="mb-10 text-center uppercase">
+                    <div class="text-4xl sm:text-5xl font-black text-gray-900 leading-[0.85] tracking-tighter">
+                        Wireless<br>Deer Fence
                     </div>
-                    <div class="text-3xl font-bold text-gray-900">$6,453</div>
-                    <div class="mt-2 text-xs text-green-600 font-semibold flex items-center">
-                        <i class="fas fa-arrow-up mr-1"></i> Strong Volume
+                    <div class="text-xl sm:text-2xl font-serif-logo text-green-700 mt-2 border-t-2 border-gray-100 pt-1 tracking-wide normal-case">
+                        Deer Training System
                     </div>
                 </div>
 
-                <!-- Metric Card 2: ROAS -->
-                <div class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-600 card-hover">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-sm font-medium text-gray-500">ROAS Multiplier</span>
-                        <i class="fas fa-chart-line text-blue-100 bg-blue-600 p-2 rounded-full text-xs"></i>
-                    </div>
-                    <div class="text-3xl font-bold text-gray-900">4.56x</div>
-                    <div class="mt-2 text-xs text-blue-600 font-semibold">
-                        $4.56 Rev per $1 Spend
-                    </div>
-                </div>
-
-                <!-- Metric Card 3: Spend -->
-                <div class="bg-white rounded-xl shadow p-6 border-l-4 border-green-500 card-hover">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-sm font-medium text-gray-500">Ad Spend</span>
-                        <i class="fas fa-receipt text-green-100 bg-green-500 p-2 rounded-full text-xs"></i>
-                    </div>
-                    <div class="text-3xl font-bold text-gray-900">$1,414</div>
-                    <div class="mt-2 text-xs text-green-600 font-semibold">
-                        Input Cost
-                    </div>
-                </div>
-
-                <!-- Metric Card 4: Conversions -->
-                <div class="bg-white rounded-xl shadow p-6 border-l-4 border-indigo-500 card-hover">
-                    <div class="flex items-center justify-between mb-2">
-                        <span class="text-sm font-medium text-gray-500">Total Conversions</span>
-                        <i class="fas fa-check-circle text-indigo-100 bg-indigo-500 p-2 rounded-full text-xs"></i>
-                    </div>
-                    <div class="text-3xl font-bold text-gray-900">59</div>
-                    <div class="mt-2 text-xs text-indigo-600 font-semibold">
-                        Sales Generated
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ID: Efficiency Analysis -->
-        <section id="efficiency" class="scroll-mt-24">
-            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
-                <div class="px-6 py-5 border-b border-gray-100 bg-gray-50">
-                    <h3 class="text-xl font-bold text-gray-900">Financial Efficiency Analysis</h3>
-                    <p class="text-sm text-gray-500 mt-1">Analyzing the relationship between input costs and realized value to determine profitability.</p>
-                </div>
-                
-                <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
-                    
-                    <!-- Chart 1: ROI Multiplier -->
-                    <div class="flex flex-col">
-                        <h4 class="text-lg font-semibold text-gray-800 mb-2">The ROI Multiplier</h4>
-                        <p class="text-sm text-gray-600 mb-6">
-                            For every dollar invested, the campaign returned nearly five. This gap illustrates high creative performance and audience targeting accuracy.
-                        </p>
-                        <div class="flex-grow flex items-center justify-center bg-gray-50 rounded-xl p-4 border border-gray-100">
-                            <!-- Chart Container -->
-                            <div class="chart-container">
-                                <canvas id="roiChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Chart 2: Unit Economics -->
-                    <div class="flex flex-col">
-                        <h4 class="text-lg font-semibold text-gray-800 mb-2">Unit Economics (Per Customer)</h4>
-                        <p class="text-sm text-gray-600 mb-6">
-                            With an average customer value of <strong>$110.14</strong> and an acquisition cost (CPA) of just <strong>$24.14</strong>, we maintain a healthy profit margin for COGS and overhead.
-                        </p>
-                        <div class="flex-grow flex items-center justify-center bg-gray-50 rounded-xl p-4 border border-gray-100">
-                            <!-- Chart Container -->
-                            <div class="chart-container">
-                                <canvas id="unitChart"></canvas>
-                            </div>
-                        </div>
-                        <div class="mt-4 grid grid-cols-2 gap-4 text-center">
-                            <div class="bg-blue-50 p-2 rounded">
-                                <div class="text-xs text-blue-800 uppercase font-bold">CPA</div>
-                                <div class="text-lg font-bold text-blue-900">$24.14</div>
-                            </div>
-                             <div class="bg-green-50 p-2 rounded">
-                                <div class="text-xs text-green-800 uppercase font-bold">Cust Value</div>
-                                <div class="text-lg font-bold text-green-900">$110.14</div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ID: Funnel -->
-        <section id="funnel" class="scroll-mt-24">
-            <div class="bg-white rounded-2xl shadow-lg p-6">
-                <div class="mb-8">
-                    <h3 class="text-xl font-bold text-gray-900">Conversion Funnel Journey</h3>
-                    <p class="text-sm text-gray-500 mt-1">Tracing the user path from initial awareness to final transaction.</p>
-                </div>
-
-                <div class="space-y-4">
-                    <div class="relative group">
-                        <div class="flex items-center mb-1 justify-between">
-                            <span class="text-sm font-bold text-gray-600 uppercase tracking-wider">Awareness (Impressions)</span>
-                            <span class="text-sm font-bold text-gray-900">79,873</span>
-                        </div>
-                        <div class="w-full bg-gray-200 rounded-full h-12 overflow-hidden relative border border-gray-300">
-                            <div class="bg-gray-400 h-full rounded-full flex items-center px-4 text-white font-medium" style="width: 100%;">
-                                <span class="hidden sm:inline">Broad Reach across US Market</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="flex justify-center -my-2 z-10 relative">
-                        <div class="bg-white border border-gray-200 rounded-full px-3 py-1 text-xs font-bold text-gray-500 shadow-sm">
-                            2.97% CTR
-                        </div>
-                    </div>
-
-                    <div class="relative group">
-                        <div class="flex items-center mb-1 justify-between">
-                            <span class="text-sm font-bold text-blue-700 uppercase tracking-wider">Interest (Clicks)</span>
-                            <span class="text-sm font-bold text-blue-900">2,371</span>
-                        </div>
-                        <div class="w-full bg-blue-50 rounded-full h-12 overflow-hidden relative border border-blue-100">
-                            <div class="bg-blue-600 h-full rounded-full flex items-center px-4 text-white font-medium shadow-lg" style="width: 65%;">
-                                <span class="hidden sm:inline">High Ad Relevance ($0.60 CPC)</span>
-                            </div>
-                        </div>
-                    </div>
-
-                     <div class="flex justify-center -my-2 z-10 relative">
-                        <div class="bg-white border border-gray-200 rounded-full px-3 py-1 text-xs font-bold text-gray-500 shadow-sm">
-                            1.05% Conv Rate
-                        </div>
-                    </div>
-
-                    <div class="relative group">
-                        <div class="flex items-center mb-1 justify-between">
-                            <span class="text-sm font-bold text-green-700 uppercase tracking-wider">Action (Conversions)</span>
-                            <span class="text-sm font-bold text-green-900">59</span>
-                        </div>
-                        <div class="w-full bg-green-50 rounded-full h-12 overflow-hidden relative border border-green-100">
-                            <div class="bg-green-600 h-full rounded-full flex items-center px-4 text-white font-medium shadow-lg" style="width: 35%;">
-                                <span class="hidden sm:inline">Profitable Sales</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ID: Strategy Spotlight -->
-        <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="md:col-span-2 bg-slate-900 rounded-xl shadow-lg p-6 text-white relative overflow-hidden">
-                <div class="absolute top-0 right-0 -mr-4 -mt-4 w-24 h-24 bg-white opacity-10 rounded-full"></div>
-                <h3 class="text-xl font-bold mb-2">Strategy Spotlight: Performance Max</h3>
-                <p class="text-slate-300 mb-6 text-sm leading-relaxed">
-                    We are leveraging Google's automated "Performance Max" campaign to appear across Google's entire inventory from a single campaign.
-                </p>
-                
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                    <div class="text-center p-3 bg-slate-800 rounded-lg border border-slate-700">
-                        <i class="fab fa-google text-2xl mb-2 text-blue-400"></i>
-                        <div class="text-xs text-slate-400">Search</div>
-                    </div>
-                    <div class="text-center p-3 bg-slate-800 rounded-lg border border-slate-700">
-                        <i class="fas fa-map-marked-alt text-2xl mb-2 text-green-400"></i>
-                        <div class="text-xs text-slate-400">Maps</div>
-                    </div>
-                    <div class="text-center p-3 bg-slate-800 rounded-lg border border-slate-700">
-                        <i class="fab fa-youtube text-2xl mb-2 text-red-500"></i>
-                        <div class="text-xs text-slate-400">YouTube</div>
-                    </div>
-                    <div class="text-center p-3 bg-slate-800 rounded-lg border border-slate-700">
-                        <i class="far fa-image text-2xl mb-2 text-yellow-400"></i>
-                        <div class="text-xs text-slate-400">Display</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-xl shadow p-6 border border-gray-200">
-                <h3 class="text-lg font-bold text-gray-900 mb-4">Configuration</h3>
-                <ul class="space-y-4">
-                    <li class="flex items-start">
-                        <div class="flex-shrink-0 h-5 w-5 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mt-0.5">
-                            <i class="fas fa-bullseye text-xs"></i>
-                        </div>
-                        <div class="ml-3 text-sm">
-                            <span class="block text-gray-900 font-medium">Targeting</span>
-                            <span class="text-gray-500">United States (Broad)</span>
-                        </div>
-                    </li>
-                    <li class="flex items-start">
-                        <div class="flex-shrink-0 h-5 w-5 rounded-full bg-green-100 flex items-center justify-center text-green-600 mt-0.5">
-                            <i class="fas fa-toggle-on text-xs"></i>
-                        </div>
-                        <div class="ml-3 text-sm">
-                            <span class="block text-gray-900 font-medium">Status</span>
-                            <span class="text-gray-500">Enabled / Scaling</span>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </section>
-
-        <!-- ID: Simulator -->
-        <section id="simulator" class="scroll-mt-24 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl shadow-inner border border-green-100 p-8">
-            <h3 class="text-2xl font-bold text-green-900 mb-6">Performance Simulator</h3>
-            <div class="bg-white rounded-xl shadow-sm p-6">
-                <label for="budgetRange" class="block text-sm font-medium text-gray-700 mb-2">
-                    Projected Ad Spend: <span id="budgetValue" class="font-bold text-green-700 text-lg">$1,414</span>
-                </label>
-                <input type="range" id="budgetRange" min="500" max="5000" step="50" value="1414" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
-                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 text-center">
-                        <div class="text-xs text-slate-500 uppercase tracking-wide font-semibold">Forecasted Revenue</div>
-                        <div class="text-3xl font-bold text-green-700 mt-1" id="projectedRevenue">$6,453</div>
-                    </div>
-                    <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 text-center">
-                        <div class="text-xs text-slate-500 uppercase tracking-wide font-semibold">Forecasted Conversions</div>
-                        <div class="text-3xl font-bold text-blue-700 mt-1" id="projectedConversions">59</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Summary & Outlook -->
-        <section class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-8">
-            <div class="bg-white rounded-xl shadow p-6 border-t-4 border-green-500">
-                <h3 class="text-lg font-bold text-gray-900 mb-4 flex items-center">
-                    <i class="fas fa-check-circle text-green-500 mr-2"></i> January Key Wins
-                </h3>
-                <ul class="space-y-3">
-                    <li class="flex items-center text-sm text-gray-700 bg-gray-50 p-2 rounded">
-                        <span class="w-2 h-2 bg-green-500 rounded-full mr-3"></span>
-                        High Efficiency: 4.56x ROAS achieved.
-                    </li>
-                </ul>
-            </div>
-
-            <div class="bg-blue-900 rounded-xl shadow p-6 text-white border-t-4 border-blue-400">
-                <h3 class="text-lg font-bold mb-4 flex items-center">
-                    <i class="fas fa-calendar-alt text-blue-400 mr-2"></i> February Recommendation
-                </h3>
-                <p class="text-blue-100 text-sm">
-                    Continue 'Performance Max' strategy. Current settings are delivering profitable scale.
+                <h2 class="text-3xl font-bold text-gray-900 mb-4">January Performance Review</h2>
+                <p class="text-lg text-gray-600">
+                    The campaign delivered exceptionally strong profitability in January. 
+                    We achieved a <span class="font-bold text-green-700">4.56x ROAS</span>.
                 </p>
             </div>
-        </section>
 
-        <!-- Footer -->
-        <footer class="border-t border-gray-200 pt-8 pb-12 text-center">
-            <p class="text-gray-400 text-sm">Generated for Wireless Deer Fence &copy; 2026</p>
-        </footer>
+            <!-- Dashboard Content -->
+            <section id="dashboard" class="scroll-mt-24">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white rounded-xl shadow p-6 border-l-4 border-green-600 card-hover">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-500">Total Revenue</span>
+                            <i class="fas fa-sack-dollar text-green-100 bg-green-600 p-2 rounded-full text-xs"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900">$6,453</div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-600 card-hover">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-500">ROAS Multiplier</span>
+                            <i class="fas fa-chart-line text-blue-100 bg-blue-600 p-2 rounded-full text-xs"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900">4.56x</div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow p-6 border-l-4 border-green-500 card-hover">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-500">Ad Spend</span>
+                            <i class="fas fa-receipt text-green-100 bg-green-500 p-2 rounded-full text-xs"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900">$1,414</div>
+                    </div>
+                    <div class="bg-white rounded-xl shadow p-6 border-l-4 border-indigo-500 card-hover">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-500">Total Conversions</span>
+                            <i class="fas fa-check-circle text-indigo-100 bg-indigo-500 p-2 rounded-full text-xs"></i>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900">59</div>
+                    </div>
+                </div>
+            </section>
 
-    </main>
+            <!-- Financials -->
+            <section id="efficiency" class="scroll-mt-24">
+                <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="px-6 py-5 border-b border-gray-100 bg-gray-50">
+                        <h3 class="text-xl font-bold text-gray-900">Financial Efficiency</h3>
+                    </div>
+                    <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
+                        <div class="flex flex-col">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">The ROI Multiplier</h4>
+                            <div class="chart-container"><canvas id="roiChart"></canvas></div>
+                        </div>
+                        <div class="flex flex-col">
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">Unit Economics</h4>
+                            <div class="chart-container"><canvas id="unitChart"></canvas></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    <!-- JavaScript Logic -->
+            <!-- Simulator -->
+            <section id="simulator" class="scroll-mt-24 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl shadow-inner border border-green-100 p-8">
+                <h3 class="text-2xl font-bold text-green-900 mb-6">Performance Simulator</h3>
+                <div class="bg-white rounded-xl shadow-sm p-6">
+                    <label for="budgetRange" class="block text-sm font-medium text-gray-700 mb-2">
+                        Projected Ad Spend: <span id="budgetValue" class="font-bold text-green-700 text-lg">$1,414</span>
+                    </label>
+                    <input type="range" id="budgetRange" min="500" max="5000" step="50" value="1414" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 text-center">
+                            <div class="text-xs text-slate-500 tracking-wide font-semibold">Forecasted Revenue</div>
+                            <div class="text-3xl font-bold text-green-700" id="projectedRevenue">$6,453</div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 text-center">
+                            <div class="text-xs text-slate-500 tracking-wide font-semibold">Forecasted Conversions</div>
+                            <div class="text-3xl font-bold text-blue-700" id="projectedConversions">59</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="border-t border-gray-200 pt-8 pb-12 text-center">
+                <p class="text-gray-400 text-sm">Generated for Wireless Deer Fence &copy; 2026</p>
+            </footer>
+        </main>
+    </div>
+
     <script>
+        // --- THE GATEKEEPER LOGIC ---
+        const SECRET_CODE = "deer2026"; // <--- CHANGE YOUR PASSWORD HERE!
+
+        function checkPassword() {
+            const input = document.getElementById('pass-input').value;
+            const error = document.getElementById('error-msg');
+            const overlay = document.getElementById('password-overlay');
+            const app = document.getElementById('app-wrapper');
+
+            if (input === SECRET_CODE) {
+                overlay.style.display = 'none';
+                app.classList.remove('hidden');
+                initCharts(); // Start charts only after unlock
+            } else {
+                error.classList.remove('hidden');
+                // Shake effect
+                document.getElementById('pass-input').classList.add('border-red-500');
+            }
+        }
+
+        // Allow 'Enter' key to submit
+        document.getElementById('pass-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        // --- DASHBOARD LOGIC ---
         const reportData = {
-            revenue: 6453,
-            spend: 1414,
-            roas: 4.56,
-            cpa: 24.14,
-            customerValue: 110.14,
-            conversions: 59,
-            clicks: 2371,
-            impressions: 79873
+            revenue: 6453, spend: 1414, roas: 4.56, cpa: 24.14,
+            customerValue: 110.14, conversions: 59
         };
 
-        // --- Export Function (Updated for PDF) ---
-        function exportReport() {
-            const { jsPDF } = window.jspdf;
-            const element = document.getElementById('main-content');
-            
-            // Temporary styling for high-quality capture
-            const originalPadding = element.style.padding;
-            element.style.padding = '40px';
-            
-            html2canvas(element, {
-                scale: 2, // 2x resolution
-                useCORS: true,
-                logging: false,
-                backgroundColor: '#f8fafc'
-            }).then(canvas => {
-                const imgData = canvas.toDataURL('image/png');
-                
-                // Create PDF with orientation based on aspect ratio
-                const orientation = canvas.width > canvas.height ? 'l' : 'p';
-                const pdf = new jsPDF({
-                    orientation: orientation,
-                    unit: 'px',
-                    format: [canvas.width, canvas.height]
-                });
-                
-                pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
-                pdf.save(`WDF_Jan2026_AdPerformance.pdf`);
-                
-                // Reset padding
-                element.style.padding = originalPadding;
-            }).catch(err => {
-                console.error("Export failed", err);
+        function initCharts() {
+            // ROI Chart
+            const ctxROI = document.getElementById('roiChart').getContext('2d');
+            new Chart(ctxROI, {
+                type: 'bar',
+                data: {
+                    labels: ['Ad Spend', 'Revenue'],
+                    datasets: [{
+                        data: [reportData.spend, reportData.revenue],
+                        backgroundColor: ['#64748b', '#16a34a'],
+                        borderRadius: 6
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            // Unit Economics Chart
+            const ctxUnit = document.getElementById('unitChart').getContext('2d');
+            new Chart(ctxUnit, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Cost', 'Margin'],
+                    datasets: [{
+                        data: [reportData.cpa, reportData.customerValue - reportData.cpa],
+                        backgroundColor: ['#3b82f6', '#16a34a']
+                    }]
+                },
+                options: { responsive: true, maintainAspectRatio: false, cutout: '70%' }
             });
         }
 
-        // --- Chart 1: ROI Multiplier (Bar) ---
-        const ctxROI = document.getElementById('roiChart').getContext('2d');
-        const roiChart = new Chart(ctxROI, {
-            type: 'bar',
-            data: {
-                labels: ['Ad Spend', 'Revenue'],
-                datasets: [{
-                    data: [reportData.spend, reportData.revenue],
-                    backgroundColor: ['rgba(100, 116, 139, 0.7)', 'rgba(22, 163, 74, 0.8)'],
-                    borderWidth: 1,
-                    borderRadius: 6
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true, grid: { display: false } }, x: { grid: { display: false } } }
-            }
-        });
+        function exportReport() {
+            const { jsPDF } = window.jspdf;
+            const element = document.getElementById('main-content');
+            html2canvas(element, { scale: 2, backgroundColor: '#f8fafc' }).then(canvas => {
+                const imgData = canvas.toDataURL('image/png');
+                const pdf = new jsPDF({ orientation: canvas.width > canvas.height ? 'l' : 'p', unit: 'px', format: [canvas.width, canvas.height] });
+                pdf.addImage(imgData, 'PNG', 0, 0, canvas.width, canvas.height);
+                pdf.save(`WDF_Jan2026_Report.pdf`);
+            });
+        }
 
-        // --- Chart 2: Unit Economics (Doughnut) ---
-        const ctxUnit = document.getElementById('unitChart').getContext('2d');
-        const profitMargin = reportData.customerValue - reportData.cpa;
-        const unitChart = new Chart(ctxUnit, {
-            type: 'doughnut',
-            data: {
-                labels: ['Acquisition Cost', 'Profit Margin'],
-                datasets: [{
-                    data: [reportData.cpa, profitMargin],
-                    backgroundColor: ['rgba(59, 130, 246, 0.8)', 'rgba(22, 163, 74, 0.8)'],
-                    hoverOffset: 4
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom' } },
-                cutout: '65%'
-            }
-        });
-
-        // --- Simulator Logic ---
+        // Simulator
         const slider = document.getElementById('budgetRange');
-        const budgetDisplay = document.getElementById('budgetValue');
-        const revDisplay = document.getElementById('projectedRevenue');
-        const convDisplay = document.getElementById('projectedConversions');
-
         slider.addEventListener('input', () => {
             const budget = parseFloat(slider.value);
-            budgetDisplay.textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(budget);
-            revDisplay.textContent = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(budget * reportData.roas);
-            convDisplay.textContent = Math.floor(budget / reportData.cpa);
+            document.getElementById('budgetValue').textContent = `$${Math.round(budget)}`;
+            document.getElementById('projectedRevenue').textContent = `$${Math.round(budget * reportData.roas)}`;
+            document.getElementById('projectedConversions').textContent = Math.floor(budget / reportData.cpa);
         });
-
     </script>
 </body>
 </html>
