@@ -160,65 +160,136 @@
 
                 <h2 class="text-3xl font-bold text-gray-900 mb-4">January Performance Review</h2>
                 <p class="text-lg text-gray-600">
-                    The campaign delivered exceptionally strong profitability in January. 
-                    We achieved a <span class="font-bold text-green-700">4.56x ROAS</span>.
+                    The campaign delivered exceptionally strong profitability in January. We achieved a <span class="font-bold text-green-700">4.56x ROAS</span>, validating the alignment between our product offering and the target audience captured via Google Ads.
                 </p>
             </div>
 
-            <!-- Dashboard Content -->
+            <!-- ID: Dashboard KPI Cards -->
             <section id="dashboard" class="scroll-mt-24">
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Metric Card 1: Revenue -->
                     <div class="bg-white rounded-xl shadow p-6 border-l-4 border-green-600 card-hover">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm font-medium text-gray-500">Total Revenue</span>
                             <i class="fas fa-sack-dollar text-green-100 bg-green-600 p-2 rounded-full text-xs"></i>
                         </div>
                         <div class="text-3xl font-bold text-gray-900">$6,453</div>
+                        <div class="mt-2 text-xs text-green-600 font-semibold flex items-center">
+                            <i class="fas fa-arrow-up mr-1"></i> Strong Volume
+                        </div>
                     </div>
+
+                    <!-- Metric Card 2: ROAS -->
                     <div class="bg-white rounded-xl shadow p-6 border-l-4 border-blue-600 card-hover">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm font-medium text-gray-500">ROAS Multiplier</span>
                             <i class="fas fa-chart-line text-blue-100 bg-blue-600 p-2 rounded-full text-xs"></i>
                         </div>
                         <div class="text-3xl font-bold text-gray-900">4.56x</div>
+                        <div class="mt-2 text-xs text-blue-600 font-semibold">
+                            $4.56 Rev per $1 Spend
+                        </div>
                     </div>
+
+                    <!-- Metric Card 3: Spend -->
                     <div class="bg-white rounded-xl shadow p-6 border-l-4 border-green-500 card-hover">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm font-medium text-gray-500">Ad Spend</span>
                             <i class="fas fa-receipt text-green-100 bg-green-500 p-2 rounded-full text-xs"></i>
                         </div>
                         <div class="text-3xl font-bold text-gray-900">$1,414</div>
+                        <div class="mt-2 text-xs text-green-600 font-semibold">
+                            Input Cost
+                        </div>
                     </div>
+
+                    <!-- Metric Card 4: Conversions -->
                     <div class="bg-white rounded-xl shadow p-6 border-l-4 border-indigo-500 card-hover">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm font-medium text-gray-500">Total Conversions</span>
                             <i class="fas fa-check-circle text-indigo-100 bg-indigo-500 p-2 rounded-full text-xs"></i>
                         </div>
                         <div class="text-3xl font-bold text-gray-900">59</div>
+                        <div class="mt-2 text-xs text-indigo-600 font-semibold">
+                            Sales Generated
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Financials -->
+            <!-- ID: Financial Efficiency Analysis -->
             <section id="efficiency" class="scroll-mt-24">
                 <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
                     <div class="px-6 py-5 border-b border-gray-100 bg-gray-50">
-                        <h3 class="text-xl font-bold text-gray-900">Financial Efficiency</h3>
+                        <h3 class="text-xl font-bold text-gray-900">Financial Efficiency Analysis</h3>
+                        <p class="text-sm text-gray-500 mt-1">Analyzing the relationship between input costs and realized value to determine profitability.</p>
                     </div>
+                    
                     <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-10">
+                        <!-- Chart 1: ROI Multiplier -->
                         <div class="flex flex-col">
                             <h4 class="text-lg font-semibold text-gray-800 mb-2">The ROI Multiplier</h4>
+                            <p class="text-sm text-gray-600 mb-6">For every dollar invested, the campaign returned nearly five. This gap illustrates high creative performance.</p>
                             <div class="chart-container"><canvas id="roiChart"></canvas></div>
                         </div>
+
+                        <!-- Chart 2: Unit Economics -->
                         <div class="flex flex-col">
-                            <h4 class="text-lg font-semibold text-gray-800 mb-2">Unit Economics</h4>
+                            <h4 class="text-lg font-semibold text-gray-800 mb-2">Unit Economics (Per Customer)</h4>
+                            <p class="text-sm text-gray-600 mb-6">With an average customer value of <strong>$110.14</strong> and a CPA of <strong>$24.14</strong>, we maintain healthy margins.</p>
                             <div class="chart-container"><canvas id="unitChart"></canvas></div>
                         </div>
                     </div>
                 </div>
             </section>
 
-            <!-- Simulator -->
+            <!-- ID: Funnel Section -->
+            <section id="funnel" class="scroll-mt-24">
+                <div class="bg-white rounded-2xl shadow-lg p-6">
+                    <div class="mb-8">
+                        <h3 class="text-xl font-bold text-gray-900">Conversion Funnel Journey</h3>
+                        <p class="text-sm text-gray-500 mt-1">Tracing the user path from initial awareness to final transaction.</p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="relative group">
+                            <div class="flex items-center mb-1 justify-between text-sm font-bold uppercase tracking-wider text-gray-600">
+                                <span>Awareness (Impressions)</span>
+                                <span class="text-gray-900">79,873</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-12 overflow-hidden border border-gray-300">
+                                <div class="bg-gray-400 h-full flex items-center px-4 text-white font-medium" style="width: 100%;">Reach across US Market</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center -my-2 z-10 relative">
+                            <div class="bg-white border border-gray-200 rounded-full px-3 py-1 text-xs font-bold text-gray-500 shadow-sm">2.97% CTR</div>
+                        </div>
+                        <div class="relative group">
+                            <div class="flex items-center mb-1 justify-between text-sm font-bold uppercase tracking-wider text-blue-700">
+                                <span>Interest (Clicks)</span>
+                                <span class="text-blue-900">2,371</span>
+                            </div>
+                            <div class="w-full bg-blue-50 rounded-full h-12 overflow-hidden border border-blue-100">
+                                <div class="bg-blue-600 h-full flex items-center px-4 text-white font-medium" style="width: 65%;">High Ad Relevance</div>
+                            </div>
+                        </div>
+                        <div class="flex justify-center -my-2 z-10 relative">
+                            <div class="bg-white border border-gray-200 rounded-full px-3 py-1 text-xs font-bold text-gray-500 shadow-sm">1.05% Conv Rate</div>
+                        </div>
+                        <div class="relative group">
+                            <div class="flex items-center mb-1 justify-between text-sm font-bold uppercase tracking-wider text-green-700">
+                                <span>Action (Conversions)</span>
+                                <span class="text-green-900">59</span>
+                            </div>
+                            <div class="w-full bg-green-50 rounded-full h-12 overflow-hidden border border-green-100">
+                                <div class="bg-green-600 h-full flex items-center px-4 text-white font-medium" style="width: 35%;">Profitable Sales</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ID: Simulator -->
             <section id="simulator" class="scroll-mt-24 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl shadow-inner border border-green-100 p-8">
                 <h3 class="text-2xl font-bold text-green-900 mb-6">Performance Simulator</h3>
                 <div class="bg-white rounded-xl shadow-sm p-6">
@@ -228,11 +299,11 @@
                     <input type="range" id="budgetRange" min="500" max="5000" step="50" value="1414" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
                         <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 text-center">
-                            <div class="text-xs text-slate-500 tracking-wide font-semibold">Forecasted Revenue</div>
+                            <div class="text-xs text-slate-500 tracking-wide font-semibold uppercase">Forecasted Revenue</div>
                             <div class="text-3xl font-bold text-green-700" id="projectedRevenue">$6,453</div>
                         </div>
                         <div class="bg-slate-50 p-4 rounded-lg border border-slate-100 text-center">
-                            <div class="text-xs text-slate-500 tracking-wide font-semibold">Forecasted Conversions</div>
+                            <div class="text-xs text-slate-500 tracking-wide font-semibold uppercase">Forecasted Conversions</div>
                             <div class="text-3xl font-bold text-blue-700" id="projectedConversions">59</div>
                         </div>
                     </div>
@@ -247,38 +318,26 @@
 
     <script>
         // --- THE GATEKEEPER LOGIC ---
-        const SECRET_CODE = "deer2026"; // <--- CHANGE YOUR PASSWORD HERE!
+        const SECRET_CODE = "deer2026";
 
         function checkPassword() {
             const input = document.getElementById('pass-input').value;
-            const error = document.getElementById('error-msg');
-            const overlay = document.getElementById('password-overlay');
-            const app = document.getElementById('app-wrapper');
-
             if (input === SECRET_CODE) {
-                overlay.style.display = 'none';
-                app.classList.remove('hidden');
-                initCharts(); // Start charts only after unlock
+                document.getElementById('password-overlay').style.display = 'none';
+                document.getElementById('app-wrapper').classList.remove('hidden');
+                initCharts();
             } else {
-                error.classList.remove('hidden');
-                // Shake effect
+                document.getElementById('error-msg').classList.remove('hidden');
                 document.getElementById('pass-input').classList.add('border-red-500');
             }
         }
 
-        // Allow 'Enter' key to submit
-        document.getElementById('pass-input').addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') checkPassword();
-        });
+        document.getElementById('pass-input').addEventListener('keypress', (e) => { if (e.key === 'Enter') checkPassword(); });
 
         // --- DASHBOARD LOGIC ---
-        const reportData = {
-            revenue: 6453, spend: 1414, roas: 4.56, cpa: 24.14,
-            customerValue: 110.14, conversions: 59
-        };
+        const reportData = { revenue: 6453, spend: 1414, roas: 4.56, cpa: 24.14, customerValue: 110.14, conversions: 59 };
 
         function initCharts() {
-            // ROI Chart
             const ctxROI = document.getElementById('roiChart').getContext('2d');
             new Chart(ctxROI, {
                 type: 'bar',
@@ -293,7 +352,6 @@
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
             });
 
-            // Unit Economics Chart
             const ctxUnit = document.getElementById('unitChart').getContext('2d');
             new Chart(ctxUnit, {
                 type: 'doughnut',
@@ -323,8 +381,8 @@
         const slider = document.getElementById('budgetRange');
         slider.addEventListener('input', () => {
             const budget = parseFloat(slider.value);
-            document.getElementById('budgetValue').textContent = `$${Math.round(budget)}`;
-            document.getElementById('projectedRevenue').textContent = `$${Math.round(budget * reportData.roas)}`;
+            document.getElementById('budgetValue').textContent = `$${Math.round(budget).toLocaleString()}`;
+            document.getElementById('projectedRevenue').textContent = `$${Math.round(budget * reportData.roas).toLocaleString()}`;
             document.getElementById('projectedConversions').textContent = Math.floor(budget / reportData.cpa);
         });
     </script>
